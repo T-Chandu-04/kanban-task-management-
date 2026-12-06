@@ -1,4 +1,5 @@
 
+import { useEffect, useId } from "react";
 import { X } from "lucide-react";
 
 function Modal({
@@ -8,7 +9,21 @@ function Modal({
     children,
     size = "max-w-lg",
 }) {
-    // Don't render the modal when it is closed.
+    const titleId = useId();
+
+    useEffect(() => {
+        if (!isOpen) return;
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        const handleKey = event => {
+            if (event.key === "Escape") onClose();
+        };
+        document.addEventListener("keydown", handleKey);
+        return () => {
+            document.body.style.overflow = previous;
+            document.removeEventListener("keydown", handleKey);
+        };
+    }, [isOpen, onClose]);
     if (!isOpen) {
         return null;
     }
@@ -20,12 +35,13 @@ function Modal({
         >
             {/* Modal container */}
             <div
+                role="dialog" aria-modal="true" aria-labelledby={titleId}
                 className={`w-full ${size} max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl`}
                 onClick={(event) => event.stopPropagation()}
             >
                 {/* Modal header */}
-                <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-                    <h2 className="text-lg font-bold text-slate-800">
+                <div className="flex items-center justify-between border-b border-gray-200 px-4 py-4 sm:px-6">
+                    <h2 id={titleId} className="text-lg font-bold text-slate-800">
                         {title}
                     </h2>
 
@@ -40,7 +56,7 @@ function Modal({
                 </div>
 
                 {/* Modal body */}
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                     {children}
                 </div>
             </div>

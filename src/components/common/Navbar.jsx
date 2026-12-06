@@ -38,6 +38,7 @@ function Navbar() {
 
   const handleSearch = (event) => {
     dispatch(setSearchQuery(event.target.value));
+    if (event.target.value.trim()) navigate("/board");
   };
 
   const handleLogout = () => {
@@ -137,8 +138,8 @@ function Navbar() {
             {initials}
           </div>
 
-          <div className="hidden sm:block">
-            <p className="text-sm font-semibold text-slate-800">
+          <div className="hidden min-w-0 lg:block">
+            <p className="max-w-32 truncate text-sm font-semibold text-slate-800">
               {user?.name || "User"}
             </p>
 

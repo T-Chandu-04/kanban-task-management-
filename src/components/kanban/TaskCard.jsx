@@ -104,7 +104,7 @@ function TaskCard({ task, onEdit, onDelete }) {
                 {task.tags?.map((tag) => (
                     <span
                         key={tag}
-                        className="rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-600"
+                        className="max-w-full break-all rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-600"
                     >
                         {tag}
                     </span>
@@ -127,7 +127,7 @@ function TaskCard({ task, onEdit, onDelete }) {
             )}
 
             {/* Card footer */}
-            <div className="flex items-center justify-between gap-2 border-t border-gray-100 pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-3">
 
                 <div className="flex items-center gap-2 text-xs text-gray-500">
                     <UserRound size={15} className="shrink-0" />

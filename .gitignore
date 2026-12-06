@@ -29,3 +29,5 @@ dist/
 .env.*
 !.env.example
 final-project-check.txt
+
+frontend-final-review.txt

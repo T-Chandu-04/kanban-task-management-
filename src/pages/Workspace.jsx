@@ -202,7 +202,7 @@ export default function Workspace() {
                                     {member.name.charAt(0).toUpperCase()}
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="font-medium">{member.name}</p>
+                                    <p className="break-all font-medium">{member.name}</p>
                                     <p className="break-all text-xs text-gray-500">{member.email}</p>
                                 </div>
                             </div>

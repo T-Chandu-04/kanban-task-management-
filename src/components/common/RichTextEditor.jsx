@@ -22,6 +22,9 @@ export default function RichTextEditor({
             attributes: {
                 class: "min-h-28 p-3 text-sm outline-none [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5",
                 "aria-label": "Task description",
+                id: "description",
+                role: "textbox",
+                "aria-multiline": "true",
             },
         },
         onUpdate: ({ editor }) => {

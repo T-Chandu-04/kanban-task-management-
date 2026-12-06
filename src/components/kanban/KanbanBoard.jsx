@@ -8,6 +8,7 @@ import {
 
 import { useDispatch, useSelector } from "react-redux";
 import {
+    setSearchQuery,
     reorderTask,
     deleteTask,
 } from "../../features/tasks/taskSlice";
@@ -171,6 +172,7 @@ function KanbanBoard({ onAddTask, onEditTask }) {
     };
 
     const clearFilters = () => {
+        dispatch(setSearchQuery(""));
         setStatusFilter("all");
         setPriorityFilter("all");
         setAssigneeFilter("all");
@@ -191,7 +193,7 @@ function KanbanBoard({ onAddTask, onEditTask }) {
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
                     <select
-                        value={statusFilter}
+                        aria-label="Filter by status" value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
                         className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
                     >
@@ -202,7 +204,7 @@ function KanbanBoard({ onAddTask, onEditTask }) {
                     </select>
 
                     <select
-                        value={priorityFilter}
+                        aria-label="Filter by priority" value={priorityFilter}
                         onChange={(e) => setPriorityFilter(e.target.value)}
                         className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
                     >
@@ -213,7 +215,7 @@ function KanbanBoard({ onAddTask, onEditTask }) {
                     </select>
 
                     <select
-                        value={assigneeFilter}
+                        aria-label="Filter by assignee" value={assigneeFilter}
                         onChange={(e) => setAssigneeFilter(e.target.value)}
                         className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
                     >
@@ -237,7 +239,7 @@ function KanbanBoard({ onAddTask, onEditTask }) {
                     </select>
 
                     <select
-                        value={sortBy}
+                        aria-label="Sort tasks" value={sortBy}
                         onChange={(e) => setSortBy(e.target.value)}
                         className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500"
                     >
@@ -270,7 +272,7 @@ function KanbanBoard({ onAddTask, onEditTask }) {
 
             {/* Kanban board */}
             <DragDropContext onDragEnd={handleDragEnd}>
-                <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
                     {columns.map((column) => {
                         const columnTasks = filteredTasks.filter(
                             (task) => task.status === column.id
@@ -285,7 +287,7 @@ function KanbanBoard({ onAddTask, onEditTask }) {
                                     <section
                                         ref={provided.innerRef}
                                         {...provided.droppableProps}
-                                        className={`min-h-[450px] rounded-xl bg-slate-100 p-4 transition ${snapshot.isDraggingOver ? "bg-indigo-50" : ""
+                                        className={`min-w-0 min-h-[220px] xl:min-h-[450px] rounded-xl bg-slate-100 p-4 transition ${snapshot.isDraggingOver ? "bg-indigo-50" : ""
                                             }`}
                                     >
                                         <div className="mb-5 flex items-center justify-between">
